@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
+import { useTheme } from '../ThemeContext'
 
 const ContactForm: React.FC = () => {
+  const { theme } = useTheme()
   const [name, setName] = useState('')
   const [message, setMessage] = useState('')
 
@@ -13,7 +15,7 @@ const ContactForm: React.FC = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ maxWidth: 640, margin: '0 auto' }}>
+    <form className={`theme-${theme}`} onSubmit={handleSubmit} style={{ maxWidth: 640, margin: '0 auto' }}>
       <div style={{ marginBottom: 12 }}>
         <label htmlFor="name">Name</label>
         <br />

@@ -1,0 +1,47 @@
+/* Theme palettes */
+.theme-light {
+  --bg: #ffffff;
+  --text: #1f2937;
+  --muted: #4b5563;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.theme-dark {
+  --bg: #0f172a;
+  --text: #e6eef8;
+  --muted: #93c5fd;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.theme-ocean {
+  --bg: #e6f7ff;
+  --text: #05445e;
+  --muted: #187b8a;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.theme-forest {
+  --bg: #f0f7ec;
+  --text: #0b3d2e;
+  --muted: #2f6f4e;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Ensure body takes theme background when ThemeProvider wraps root */
+html, body, #root {
+  height: 100%;
+}
+
+.theme-light a { color: #2563eb }
+.theme-dark a { color: #60a5fa }
+.theme-ocean a { color: #036b6d }
+
+/* Small visual for theme-select in navbar */
+#theme-select {
+  padding: 6px;
+  border-radius: 4px;
+}

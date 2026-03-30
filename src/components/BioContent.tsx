@@ -1,8 +1,11 @@
 import React from 'react'
+import { useTheme } from '../ThemeContext'
 
 const BioContent: React.FC = () => {
+  const { theme } = useTheme()
+
   return (
-    <section style={{ padding: '24px 16px', maxWidth: 800, margin: '0 auto' }}>
+    <section className={`theme-${theme}`} style={{ padding: '24px 16px', maxWidth: 800, margin: '0 auto' }}>
       <h2>About Me</h2>
       <p>
         I am a software developer with a passion for building clean,
