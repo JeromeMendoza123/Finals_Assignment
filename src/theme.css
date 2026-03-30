@@ -2,7 +2,14 @@
 .theme-light {
   --bg: #ffffff;
   --text: #1f2937;
+  --text-h: #0b1220;
   --muted: #4b5563;
+  --border: #e6e6e6;
+  --code-bg: #f4f3ec;
+  --input-bg: #ffffff;
+  --input-text: #1f2937;
+  --button-bg: #2563eb;
+  --button-text: #ffffff;
   background: var(--bg);
   color: var(--text);
 }
@@ -10,7 +17,14 @@
 .theme-dark {
   --bg: #0f172a;
   --text: #e6eef8;
+  --text-h: #f8fafc;
   --muted: #93c5fd;
+  --border: #263141;
+  --code-bg: #1f2028;
+  --input-bg: #0b1220;
+  --input-text: #e6eef8;
+  --button-bg: #2563eb;
+  --button-text: #e6eef8;
   background: var(--bg);
   color: var(--text);
 }
@@ -18,7 +32,14 @@
 .theme-ocean {
   --bg: #e6f7ff;
   --text: #05445e;
+  --text-h: #022a34;
   --muted: #187b8a;
+  --border: #cfeef6;
+  --code-bg: #dff6fb;
+  --input-bg: #ffffff;
+  --input-text: #05445e;
+  --button-bg: #036b6d;
+  --button-text: #ffffff;
   background: var(--bg);
   color: var(--text);
 }
@@ -29,6 +50,65 @@
   --muted: #2f6f4e;
   background: var(--bg);
   color: var(--text);
+}
+
+/* Inputs, buttons, and other UI elements should use theme variables */
+.theme-light input,
+.theme-dark input,
+.theme-ocean input,
+.theme-forest input,
+.theme-light textarea,
+.theme-dark textarea,
+.theme-ocean textarea,
+.theme-forest textarea,
+.theme-light select,
+.theme-dark select,
+.theme-ocean select,
+.theme-forest select {
+  background: var(--input-bg);
+  color: var(--input-text);
+  border: 1px solid var(--border, #ccc);
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.theme-light button,
+.theme-dark button,
+.theme-ocean button,
+.theme-forest button {
+  background: var(--button-bg);
+  color: var(--button-text);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Modal specific */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9000;
+}
+.modal-content {
+  background: var(--bg);
+  color: var(--text);
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 720px;
+  width: 90%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.modal-close {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 18px;
+  cursor: pointer;
 }
 
 /* Ensure body takes theme background when ThemeProvider wraps root */
